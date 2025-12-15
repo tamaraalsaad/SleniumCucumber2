@@ -30,6 +30,7 @@ public class MyStepdefs2 {
         driver.get("https://duckduckgo.com/");
     }
     public WebElement waitForVisible (By locator) {
+        System.out.println();
 
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
