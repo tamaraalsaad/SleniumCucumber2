@@ -16,14 +16,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class MyStepdefs1 {
     private WebDriver driver;
     private WebDriverWait wait;
-
     @Before
     public void setUp() {
         driver = new ChromeDriver();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(7));
         driver.get("https://www.selenium.dev/selenium/web/dynamic.html");
     }
     private WebElement waitForVisible(By locator){
+        wait = new WebDriverWait(driver, Duration.ofSeconds(7));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -36,7 +35,6 @@ public class MyStepdefs1 {
         waitForVisible(By.id("adder")).click();
         
     }
-
     @Then("I should see a red box")
     public void iShouldSeeARedBox() {
         WebElement box = waitForVisible(By.className("redbox"));
